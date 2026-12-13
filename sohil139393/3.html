@@ -1,0 +1,578 @@
+
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MOTO WORLD | دنیای موتورها</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800;900&display=swap');
+
+:root {
+  --bg:#090b10;
+  --card:#141821;
+  --red:#ff303c;
+  --gold:#ffbd45;
+  --white:#fff;
+  --muted:#a6aab5;
+}
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html { scroll-behavior:smooth; }
+
+body {
+  background:var(--bg);
+  color:var(--white);
+  font-family:'Vazirmatn',sans-serif;
+}
+
+header {
+  height:80px;
+  padding:0 7%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  background:#10131b;
+  border-bottom:1px solid #252a35;
+  position:sticky;
+  top:0;
+  z-index:10;
+}
+
+.logo {
+  font-size:25px;
+  font-weight:900;
+  direction:ltr;
+  color:var(--red);
+}
+
+.logo span { color:var(--gold); }
+
+nav {
+  display:flex;
+  gap:25px;
+}
+
+nav a {
+  text-decoration:none;
+  color:white;
+  font-size:14px;
+  transition:.3s;
+}
+
+nav a:hover { color:var(--red); }
+
+.hero {
+  min-height:510px;
+  display:flex;
+  align-items:center;
+  padding:70px 9%;
+  background:
+  linear-gradient(90deg,rgba(5,7,12,.5),#090b10 95%),
+  url('https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=1800&q=85') center/cover;
+}
+
+.hero-content { max-width:650px; }
+
+.hero h1 {
+  font-size:clamp(38px,6vw,65px);
+  line-height:1.5;
+  font-weight:900;
+}
+
+.hero h1 span { color:var(--red); }
+
+.hero p {
+  color:#d0d0d0;
+  margin:15px 0 25px;
+  line-height:2.2;
+}
+
+.main-btn {
+  display:inline-block;
+  background:var(--red);
+  color:white;
+  padding:13px 27px;
+  border-radius:9px;
+  text-decoration:none;
+  font-weight:bold;
+  transition:.3s;
+}
+
+.main-btn:hover {
+  background:var(--gold);
+  color:#111;
+  transform:translateY(-4px);
+}
+
+.section {
+  padding:65px 7%;
+}
+
+.section-title {
+  font-size:30px;
+  font-weight:900;
+  margin-bottom:12px;
+}
+
+.section-title span { color:var(--red); }
+
+.subtitle {
+  color:var(--muted);
+  margin-bottom:30px;
+}
+
+.tools {
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-bottom:30px;
+}
+
+.tools input {
+  flex:1;
+  min-width:220px;
+  background:#171c26;
+  border:1px solid #303747;
+  border-radius:9px;
+  padding:14px;
+  color:white;
+  font-family:inherit;
+  outline:none;
+}
+
+.tools input:focus { border-color:var(--red); }
+
+.tools button {
+  background:#202633;
+  color:white;
+  border:1px solid #343b4b;
+  padding:12px 19px;
+  border-radius:8px;
+  cursor:pointer;
+  font-family:inherit;
+}
+
+.tools button.active,
+.tools button:hover {
+  background:var(--red);
+  border-color:var(--red);
+}
+
+.motor-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(270px,1fr));
+  gap:25px;
+}
+
+.motor-card {
+  background:var(--card);
+  border:1px solid #282e3a;
+  border-radius:17px;
+  overflow:hidden;
+  transition:.35s;
+}
+
+.motor-card:hover {
+  transform:translateY(-8px);
+  border-color:var(--red);
+  box-shadow:0 12px 35px #ff303c22;
+}
+
+.motor-card img {
+  width:100%;
+  height:220px;
+  object-fit:cover;
+  background:#222;
+}
+
+.card-body { padding:20px; }
+
+.category {
+  color:var(--gold);
+  font-size:12px;
+}
+
+.card-body h3 {
+  font-size:23px;
+  margin:8px 0 15px;
+}
+
+.specs {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+
+.spec {
+  background:#202633;
+  padding:11px;
+  border-radius:8px;
+}
+
+.spec small {
+  display:block;
+  color:#aeb3c0;
+  font-size:11px;
+}
+
+.spec strong {
+  display:block;
+  margin-top:5px;
+  font-size:15px;
+}
+
+.details {
+  width:100%;
+  margin-top:17px;
+  padding:12px;
+  border:0;
+  background:var(--red);
+  color:white;
+  border-radius:8px;
+  font-family:inherit;
+  cursor:pointer;
+  font-weight:bold;
+}
+
+.details:hover { background:#d71c29; }
+
+.empty {
+  color:var(--muted);
+  padding:25px;
+  display:none;
+}
+
+.about {
+  background:#121720;
+  border-radius:18px;
+  padding:35px;
+  line-height:2.3;
+  color:#c8cbd3;
+}
+
+.about h2 {
+  color:var(--gold);
+  margin-bottom:15px;
+}
+
+.footer {
+  text-align:center;
+  padding:35px 15px;
+  background:#10131b;
+  color:#a5a9b3;
+  line-height:2.2;
+}
+
+.footer strong { color:var(--red); }
+
+.modal {
+  display:none;
+  position:fixed;
+  inset:0;
+  background:#000c;
+  z-index:20;
+  padding:20px;
+  align-items:center;
+  justify-content:center;
+}
+
+.modal-content {
+  background:#171c26;
+  border:1px solid #343b4b;
+  border-radius:15px;
+  padding:25px;
+  width:100%;
+  max-width:550px;
+  max-height:85vh;
+  overflow:auto;
+}
+
+.modal-content h2 { color:var(--gold); }
+
+.modal-content p {
+  color:#d2d4da;
+  line-height:2.3;
+  margin:15px 0;
+}
+
+.close {
+  float:left;
+  background:var(--red);
+  border:0;
+  padding:7px 14px;
+  color:white;
+  border-radius:6px;
+  cursor:pointer;
+}
+
+@media(max-width:650px) {
+  header { padding:0 5%; }
+  nav { gap:10px; }
+  nav a { font-size:11px; }
+  .logo { font-size:19px; }
+  .hero { min-height:420px; }
+  .section { padding:45px 5%; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">MOTO <span>WORLD</span></div>
+  <nav>
+    <a href="#home">خانه</a>
+    <a href="#motors">موتورها</a>
+    <a href="#about">درباره ما</a>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <div class="hero-content">
+    <h1>دنیای <span>موتورهای</span><br>خاص و قدرتمند</h1>
+    <p>
+      به دنیای جذاب موتورسیکلت‌ها خوش آمدید.
+      مشخصات فنی، قدرت، طراحی و اطلاعات موتورهای
+      مشهور جهان را در یک جا ببینید.
+    </p>
+    <a href="#motors" class="main-btn">مشاهده موتورها ←</a>
+  </div>
+</section>
+
+<section class="section" id="motors">
+
+  <h2 class="section-title">کلکسیون <span>موتورها</span></h2>
+  <p class="subtitle">مشخصات فنی موتورهای مشهور جهان</p>
+
+  <div class="tools">
+    <input id="search" type="text"
+      placeholder="نام موتور را جستجو کن...">
+
+    <button class="active" data-filter="همه">همه</button>
+    <button data-filter="اسپرت">اسپرت</button>
+    <button data-filter="نیکد">نیکد</button>
+    <button data-filter="کروزر">کروزر</button>
+  </div>
+
+  <div class="motor-grid" id="motorGrid"></div>
+  <p class="empty" id="empty">موتوری پیدا نشد!</p>
+
+</section>
+
+<section class="section" id="about">
+  <div class="about">
+    <h2>درباره MOTO WORLD</h2>
+    <p>
+      MOTO WORLD یک وب‌سایت تخصصی برای معرفی
+      موتورسیکلت‌های جهان است. هدف ما معرفی برندها،
+      مدل‌ها، طراحی‌ها و مشخصات فنی موتورها به زبان ساده است.
+      اطلاعات این سایت جنبه آموزشی و معرفی دارد.
+      سرعت‌های اعلام‌شده، در صورت وجود، ارقام مرجع
+      هستند و نباید در جاده‌های عمومی آزمایش شوند.
+    </p>
+  </div>
+</section>
+
+<footer class="footer">
+  <strong>MOTO WORLD</strong>
+  <p>دنیای هیجان‌انگیز موتورها 🏍️</p>
+  <p>© 2026 MOTO WORLD - All Rights Reserved</p>
+</footer>
+
+<div class="modal" id="modal">
+  <div class="modal-content">
+    <button class="close" onclick="closeModal()">بستن ×</button>
+    <div id="modalInfo"></div>
+  </div>
+</div>
+
+<script>
+
+const motors = [
+{
+name:"BMW S 1000 RR",
+year:"2025",
+brand:"BMW Motorrad",
+category:"اسپرت",
+image:"https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=900&q=85",
+power:"210 اسب بخار",
+speed:"303 کیلومتر بر ساعت",
+cc:"999 سی‌سی",
+cyl:"4 سیلندر خطی",
+cool:"آب و روغن",
+gear:"6 دنده",
+drive:"زنجیری",
+description:"سوپربایک مشهور BMW با موتور چهار سیلندر، فناوری ShiftCam و طراحی آیرودینامیک."
+},
+{
+name:"Kawasaki Ninja H2",
+year:"2025",
+brand:"Kawasaki",
+category:"اسپرت",
+image:"https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=900&q=85",
+power:"240 اسب بخار",
+speed:"عدد رسمی درج نشده",
+cc:"998 سی‌سی",
+cyl:"4 سیلندر خطی",
+cool:"آب‌خنک",
+gear:"6 دنده",
+drive:"زنجیری",
+description:"یکی از مدل‌های خاص کاوازاکی با موتور چهار سیلندر و سوپرشارژر."
+},
+{
+name:"Yamaha YZF-R1",
+year:"2025",
+brand:"Yamaha",
+category:"اسپرت",
+image:"https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?auto=format&fit=crop&w=900&q=85",
+power:"حدود 200 اسب بخار در نسخه اروپایی",
+speed:"عدد رسمی درج نشده",
+cc:"998 سی‌سی",
+cyl:"4 سیلندر خطی",
+cool:"آب‌خنک",
+gear:"6 دنده",
+drive:"زنجیری",
+description:"عضو مشهور خانواده R یاماها با پیشرانه CP4 و فناوری‌های الکترونیکی پیشرفته."
+},
+{
+name:"Yamaha MT-09",
+year:"2025",
+brand:"Yamaha",
+category:"نیکد",
+image:"https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=900&q=85",
+power:"بسته به نسخه و بازار",
+speed:"عدد رسمی درج نشده",
+cc:"890 سی‌سی",
+cyl:"3 سیلندر خطی",
+cool:"آب‌خنک",
+gear:"6 دنده",
+drive:"زنجیری",
+description:"موتوری از خانواده MT با طراحی نیکد و پیشرانه سه سیلندر."
+},
+{
+name:"Ducati Panigale V4",
+year:"2025",
+brand:"Ducati",
+category:"اسپرت",
+image:"https://images.unsplash.com/photo-1449426468159-d96dbf08f19f?auto=format&fit=crop&w=900&q=85",
+power:"بسته به نسخه",
+speed:"عدد رسمی درج نشده",
+cc:"1103 سی‌سی",
+cyl:"4 سیلندر V شکل",
+cool:"آب‌خنک",
+gear:"6 دنده",
+drive:"زنجیری",
+description:"سوپربایک ایتالیایی با طراحی خاص و پیشرانه V4."
+},
+{
+name:"Honda Gold Wing",
+year:"2025",
+brand:"Honda",
+category:"کروزر",
+image:"https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=900&q=85",
+power:"بسته به بازار",
+speed:"عدد رسمی درج نشده",
+cc:"1833 سی‌سی",
+cyl:"6 سیلندر تخت",
+cool:"آب‌خنک",
+gear:"7 سرعته DCT در نسخه مربوطه",
+drive:"شفت",
+description:"موتورسیکلت تورینگ هوندا با پیشرانه شش سیلندر و امکانات رفاهی."
+}
+];
+
+const grid = document.getElementById("motorGrid");
+const search = document.getElementById("search");
+const empty = document.getElementById("empty");
+
+function render(filter="همه", query="") {
+  const result = motors.filter(m =>
+    (filter==="همه" || m.category===filter) &&
+    (m.name.toLowerCase().includes(query.toLowerCase()) ||
+     m.brand.toLowerCase().includes(query.toLowerCase()))
+  );
+
+  grid.innerHTML = result.map(m => `
+    <article class="motor-card">
+      <img src="${m.image}" alt="${m.name}" loading="lazy">
+      <div class="card-body">
+        <span class="category">${m.category} | ${m.brand}</span>
+        <h3>${m.name}</h3>
+        <div class="specs">
+          <div class="spec"><small>قدرت</small><strong>${m.power}</strong></div>
+          <div class="spec"><small>سرعت مرجع</small><strong>${m.speed}</strong></div>
+          <div class="spec"><small>حجم موتور</small><strong>${m.cc}</strong></div>
+          <div class="spec"><small>سال مدل</small><strong>${m.year}</strong></div>
+        </div>
+        <button class="details" onclick="showDetails('${m.name}')">
+          مشاهده تمام مشخصات
+        </button>
+      </div>
+    </article>
+  `).join("");
+
+  empty.style.display = result.length ? "none" : "block";
+}
+
+function showDetails(name) {
+  const m = motors.find(x => x.name === name);
+
+  document.getElementById("modalInfo").innerHTML = `
+    <h2>${m.name}</h2>
+    <p>
+      برند: ${m.brand}<br>
+      مدل ساخت: ${m.year}<br>
+      دسته: ${m.category}<br>
+      قدرت: ${m.power}<br>
+      حداکثر سرعت مرجع: ${m.speed}<br>
+      حجم موتور: ${m.cc}<br>
+      تعداد سیلندر: ${m.cyl}<br>
+      سیستم خنک‌کننده: ${m.cool}<br>
+      گیربکس: ${m.gear}<br>
+      انتقال نیرو: ${m.drive}<br><br>
+      توضیحات: ${m.description}
+    </p>
+  `;
+
+  document.getElementById("modal").style.display="flex";
+}
+
+function closeModal() {
+  document.getElementById("modal").style.display="none";
+}
+
+document.querySelectorAll(".tools button").forEach(button => {
+  button.addEventListener("click", () => {
+    document.querySelectorAll(".tools button")
+      .forEach(b => b.classList.remove("active"));
+
+    button.classList.add("active");
+    render(button.dataset.filter, search.value);
+  });
+});
+
+search.addEventListener("input", () => {
+  const active = document.querySelector(".tools button.active");
+  render(active.dataset.filter, search.value);
+});
+
+render();
+
+</script>
+</body>
+</html>
+
+
+
+
+
+
+
